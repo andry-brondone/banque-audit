@@ -1,7 +1,7 @@
-import "dotenv/config";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
-import { PrismaClient } from "../generated/prisma/client.ts";
 import bcrypt from "bcrypt";
+import "dotenv/config";
+import { PrismaClient } from "../generated/prisma/client.ts";
 
 const SALT_ROUNDS = 12;
 
@@ -21,13 +21,13 @@ const users = [
   {
     username: "admin",
     nomComplet: "Administrateur Système",
-    password: "Admin@2024",
+    password: "Admin@2026",
     role: "admin",
   },
   {
     username: "JeanRak",
     nomComplet: "Jean Rakoto",
-    password: "User@2024",
+    password: "User@2026",
     role: "user",
   },
 ];
