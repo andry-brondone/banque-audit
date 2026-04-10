@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ─── Utilisateurs ─────────────────────────────────────────────────────────────
+model Utilisateur {
+  id          Int            @id @default(autoincrement())
+  username    String         @unique @db.VarChar(50)
+  nomComplet  String         @map("nom_complet") @db.VarChar(100)
+  password    String         @db.VarChar(255)
+  role        Role           @default(user)
+  actif       Boolean        @default(true)
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt     @map("updated_at")
+
+  audits      AuditRetrait[]
+
+  @@map("utilisateur")
+}
+
+enum Role {
+  admin
+  user
+}
+
+// ─── Clients ──────────────────────────────────────────────────────────────────
+model Client {
+  numCompte String    @id     @map("num_compte") @db.VarChar(50)
+  nomclient String    @db.VarChar(100)
+  solde     Decimal   @default(0) @db.Decimal(15, 2)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt     @map("updated_at")
+
+  retraits  Retrait[]
+
+  @@map("client")
+}
+
+// ─── Retraits ─────────────────────────────────────────────────────────────────
+model Retrait {
+  numRetrait Int      @id @default(autoincrement()) @map("num_retrait")
+  numCompte  String   @map("num_compte") @db.VarChar(50)
+  numCheque  String   @map("num_cheque") @db.VarChar(50)
+  montant    Decimal  @db.Decimal(15, 2)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt     @map("updated_at")
+
+  client     Client   @relation(fields: [numCompte], references: [numCompte])
+
+  @@map("retrait")
+}
+
+// ─── Audit ────────────────────────────────────────────────────────────────────
+model AuditRetrait {
+  id            Int          @id @default(autoincrement())
+  typeAction    ActionType   @map("type_action")
+  dateAction    DateTime     @default(now()) @map("date_action")
+  numRetrait    Int          @map("num_retrait")
+  numCompte     String?      @map("num_compte") @db.VarChar(50)
+  nomclient     String?      @db.VarChar(100)
+  montantAncien Decimal?     @map("montant_ancien") @db.Decimal(15, 2)
+  montantNouv   Decimal?     @map("montant_nouv")   @db.Decimal(15, 2)
+  utilisateurId Int?         @map("utilisateur_id")
+
+  utilisateur   Utilisateur? @relation(fields: [utilisateurId], references: [id], onDelete: SetNull)
+
+  @@map("audit_retrait")
+}
+
+enum ActionType {
+  INSERT
+  UPDATE
+  DELETE
+}

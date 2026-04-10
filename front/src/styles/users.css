@@ -1,0 +1,199 @@
+/* ─── USERS PAGE ─────────────────────────────────────── */
+
+.user-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+/* Avatar initials */
+.user-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid rgba(91, 140, 255, 0.25);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  flex-shrink: 0;
+}
+
+.user-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.you-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--green-dim);
+  color: var(--green);
+  border-radius: 100px;
+  padding: 0.1rem 0.45rem;
+}
+
+/* Role badge */
+.role-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+}
+.role-badge.admin {
+  background: var(--amber-dim);
+  color: var(--amber);
+}
+.role-badge.user {
+  background: var(--blue-dim);
+  color: var(--blue);
+}
+
+/* Status dot */
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.status-dot::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.status-dot.active {
+  color: var(--green);
+}
+.status-dot.active::before {
+  background: var(--green);
+}
+.status-dot.inactive {
+  color: var(--text-3);
+}
+.status-dot.inactive::before {
+  background: var(--text-3);
+}
+
+/* Toggle switch */
+.form-group-check {
+  justify-content: flex-end;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-label input[type="checkbox"] {
+  display: none;
+}
+
+.toggle-track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background: var(--border-2);
+  border-radius: 100px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.toggle-label input:checked + .toggle-track {
+  background: var(--green);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-label input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(18px);
+}
+
+.toggle-text {
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+/* ─── AUDIT USER CELL ────────────────────────────────── */
+.audit-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.audit-user-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  color: var(--text-2);
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  flex-shrink: 0;
+}
+
+.audit-user-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.2;
+}
+
+.audit-user-login {
+  font-size: 0.73rem;
+  color: var(--text-3);
+  font-family: "DM Mono", monospace;
+  line-height: 1.2;
+}
+
+.text-dim {
+  color: var(--text-3);
+}
+
+/* ─── LOGIN CONTACT HINT ─────────────────────────────── */
+.login-contact-hint {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-3);
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .user-form {
+    grid-template-columns: 1fr;
+  }
+}

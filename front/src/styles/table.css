@@ -1,0 +1,92 @@
+/* ─── Table Card ─────────────────────────────────────── */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.table-scroll { overflow-x: auto; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.data-table thead tr { background: var(--surface-2); }
+
+.data-table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.7rem 1rem;
+  color: var(--text-1);
+  border-top: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tbody tr { transition: background 0.1s; }
+.data-table tbody tr:hover { background: var(--surface-2); }
+.data-table tbody tr.row-editing {
+  background: var(--accent-dim);
+  border-left: 2px solid var(--accent);
+}
+
+.table-loading,
+.table-empty {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-3);
+  font-size: 0.9rem;
+}
+
+/* ─── Cells ──────────────────────────────────────────── */
+.badge-id {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-3);
+  font-family: "DM Mono", monospace;
+}
+
+.code-cell {
+  font-size: 0.8rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  color: var(--amber);
+  font-family: "DM Mono", monospace;
+}
+
+.num-cell {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.amount-negative {
+  font-weight: 600;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.date-cell { white-space: nowrap; }
+.time-part { color: var(--text-3); font-size: 0.8rem; }
+.text-dim   { color: var(--text-3); }
+
+/* ─── Solde ──────────────────────────────────────────── */
+.solde-cell { font-weight: 600; font-variant-numeric: tabular-nums; }
+.solde-positive { color: var(--green); }
+.solde-negative { color: var(--red); }
+
+/* ─── Client name ────────────────────────────────────── */
+.client-name { font-weight: 500; color: var(--text-1); }

@@ -1,0 +1,18 @@
+/* ═══════════════════════════════════════════════════════
+   index.css  —  point d'entrée unique
+   Importer ce fichier dans main.tsx / App.tsx
+   ═══════════════════════════════════════════════════════ */
+
+@import "./styles/variables.css";      /* variables CSS + reset         */
+@import "./styles/layout.css";         /* app-shell, page-wrapper       */
+@import "./styles/navbar.css";         /* navbar + user section         */
+@import "./styles/buttons.css";        /* btn-primary, btn-ghost …      */
+@import "./styles/forms.css";          /* form-card, inputs, selects    */
+@import "./styles/table.css";          /* table-card, cells             */
+@import "./styles/badges.css";         /* action / role / status badges */
+@import "./styles/search-pagination.css"; /* search-bar, pagination     */
+@import "./styles/dashboard.css";      /* stats-grid, audit-stats-row   */
+@import "./styles/modals.css";         /* confirm / success modals      */
+@import "./styles/login.css";          /* login page                    */
+@import "./styles/empty-state.css";    /* empty states                  */
+@import "./styles/users.css";          /* toggle, avatar (inchangé)     */
